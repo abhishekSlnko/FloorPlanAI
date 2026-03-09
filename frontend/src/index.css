@@ -1,0 +1,278 @@
+:root {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  line-height: 1.5;
+  color: #1a1a1a;
+  background: #f5f5f0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.app-header {
+  margin-bottom: 2rem;
+  border-bottom: 2px solid #2c2c2c;
+  padding-bottom: 1rem;
+}
+
+.app-header h1 {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.app-header p {
+  margin: 0;
+  color: #555;
+  font-size: 0.95rem;
+}
+
+.app-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.floorplan-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  flex: 1;
+}
+
+.floorplan-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #333;
+}
+
+.floorplan-form input {
+  padding: 0.5rem 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+  min-width: 120px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.btn-generate {
+  padding: 0.6rem 1.2rem;
+  background: #1a1a1a;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-generate:hover:not(:disabled) {
+  background: #333;
+}
+
+.btn-generate:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.btn-bom {
+  padding: 0.6rem 1.2rem;
+  background: #2d5016;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-bom:hover:not(:disabled) {
+  background: #3d6b1f;
+}
+
+.btn-bom:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.bom-panel {
+  padding: 1.25rem;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+.bom-panel h2 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.25rem;
+  color: #1a1a1a;
+}
+
+.bom-note {
+  margin: 0 0 1rem 0;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.bom-table {
+  width: 100%;
+  max-width: 400px;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.bom-table th,
+.bom-table td {
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+.bom-table th {
+  font-weight: 600;
+  color: #333;
+}
+
+.bom-table td:nth-child(2) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.bom-assumptions {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.bom-assumptions summary {
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.bom-assumptions ul {
+  margin: 0.5rem 0 0 1.25rem;
+  padding: 0;
+}
+
+.status {
+  margin: 0;
+  padding: 0.5rem 0;
+  font-size: 0.9rem;
+}
+
+.status.loading {
+  color: #666;
+}
+
+.status.error {
+  color: #c00;
+}
+
+.blueprint-viewer {
+  margin-top: 0.5rem;
+}
+
+.viewer-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.btn-export {
+  padding: 0.5rem 1rem;
+  background: #fff;
+  border: 1px solid #333;
+  color: #1a1a1a;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.btn-export:hover {
+  background: #f0f0f0;
+}
+
+.blueprint-wrap {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: auto;
+  max-height: 80vh;
+  max-width: 100%;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* Blueprint SVG at reduced size so it fits the page */
+.blueprint-svg-inline {
+  display: block;
+  line-height: 0;
+}
+.blueprint-svg-inline svg {
+  display: block;
+  width: 960px;
+  height: 800px;
+  max-width: 100%;
+  height: auto;
+}
+
+.layout-details {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 0.8rem;
+}
+
+.layout-details summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: #333;
+}
+
+.layout-details pre {
+  margin: 0.75rem 0 0 0;
+  padding: 0.75rem;
+  background: #f8f8f8;
+  border-radius: 4px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
